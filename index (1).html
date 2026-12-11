@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf1ec">
+  <meta name="description" content="Euer gemeinsamer Essensplan für zwölf Personen – mit Zutaten, Einkaufsliste und Besprechungsbedarf.">
+  <title>Silverster Urlaub · Essensplan</title>
+  <style>:root{color-scheme:light;--bg:#eaf1ec;--paper:#fbfcf8;--ink:#123e38;--muted:#536d62;--line:#cbd9ce;--soft:#ecf2e9;--accent:#12594b;--warn:#a24030;--warn-bg:#fae8df;--shadow:0 12px 45px #143b3020;--cols:48px repeat(5,minmax(0,1fr));font-family:Inter,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;min-height:100vh}
+button,input,a{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.65}
+button,input{border-radius:8px}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #388574;outline-offset:3px}
+.mast{border-bottom:1px solid #b8cdc0}
+.mast-inner,.workspace{width:min(1536px,100%);margin:auto;padding-inline:clamp(20px,3.8vw,64px)}
+.mast-inner{height:74px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{display:flex;align-items:center;gap:12px;font-size:1.55rem;font-weight:750;letter-spacing:-.065em}
+.monogram{width:31px;height:31px;display:grid;place-items:center;background:var(--ink);color:#eaf2e4;border-radius:9px 9px 9px 2px;font:800 31px/.83 "Segoe UI",sans-serif;letter-spacing:-.06em;padding:0 3px 4px 0}
+nav{display:flex;gap:4px;padding:4px;background:#dce7de;border-radius:30px}
+nav a{font-size:.875rem;font-weight:600;color:var(--muted);padding:7px 15px;border-radius:30px}
+nav a.active{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #25493614}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,32%);gap:clamp(24px,3.3vw,54px);align-items:start;padding-block:clamp(32px,4vw,62px)}
+.planner{min-width:0}
+[hidden]{display:none!important}
+.shopping-page{grid-column:1/-1;width:100%;max-width:1080px;margin-inline:auto;min-width:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3.05rem,5.25vw,5.25rem);line-height:1;letter-spacing:-.075em;font-weight:690}
+.title-dot{color:#69967a}
+.meta{display:flex;align-items:center;gap:13px;font-size:1rem;color:var(--muted);margin:16px 0 29px}
+.meta>span:not(.meta-divider){display:flex;align-items:center;gap:7px}
+.meta-divider{height:13px;width:1px;background:#9eb5a6}
+.icon{width:19px;height:19px;vertical-align:middle;flex:none;display:inline-block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+i[data-icon]{display:inline-flex}
+#discussion{margin-bottom:24px}
+.issue-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:12px 14px;border:1px solid #e8cdbf;background:var(--warn-bg);border-radius:13px}
+.issue-strip strong,.issue-strip button{display:inline-flex;align-items:center;gap:8px}
+.issue-strip strong{color:var(--warn);font-size:.9rem}
+.issue-strip button{min-height:32px;text-align:left;background:#fff7f2;border:1px solid #e4bfb0;color:#7e3729;padding:5px 10px;flex-wrap:wrap;gap:4px 8px;font-size:.875rem}
+.issue-strip small{font-size:.8125rem;color:#765448}
+.days,.meal-row{display:grid;grid-template-columns:var(--cols)}
+.days{align-items:center;text-align:center;margin-bottom:10px;font-size:1.1rem;font-weight:660;letter-spacing:-.025em}
+.days>span{padding:9px 0}
+.meal-row{align-items:stretch;min-height:clamp(127px,15vh,172px);border:1px solid #d5e0d5;background:var(--paper);border-radius:15px;margin-bottom:9px}
+.meal-label{display:flex;align-items:center;justify-content:center;border-right:1px solid #d7e1d6;background:#f0f5ed;border-radius:14px 0 0 14px}
+.meal-label span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.015em;font-size:.88rem;font-weight:660}
+.cell{min-width:0;display:grid;place-items:center;padding:6px;position:relative}
+.cell+.cell:before{content:"";position:absolute;left:0;top:24%;height:52%;border-left:1px dashed #dbe3da}
+.dish{overflow-wrap:anywhere;line-height:1.25;font-size:clamp(.875rem,1.08vw,1.05rem);font-weight:620;letter-spacing:-.02em;color:var(--ink);border:1px solid #c0d0c1;border-radius:11px;padding:11px 9px;background:#f4f7ef;transition:background .15s, border-color .15s;max-width:100%}
+.dish:hover,.dish[aria-expanded=true]{background:#e2eee0;border-color:var(--accent)}
+.add-slot{display:grid;place-items:center;border:1px solid transparent;width:37px;height:37px;background:transparent;color:#73867a;border-radius:50%}
+.add-slot:hover{border-color:var(--line);background:#edf3e9;color:var(--ink)}
+.add-slot .icon{width:21px;height:21px}
+#brunch{display:grid;gap:16px;min-width:0}
+.shopping{background:var(--paper);border:1px solid #d2ded2;border-radius:21px;padding:clamp(20px,2.1vw,34px);scroll-margin-top:16px;box-shadow:0 4px 20px #25493605}
+.shop-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bag{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#e6eee2;color:#335f49}
+.shop-head h2{font-size:clamp(1.65rem,2.35vw,2.45rem);letter-spacing:-.065em;line-height:1.1}
+.shop-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px;font-size:.8125rem;color:var(--muted)}
+.progress-track{height:4px;background:#e3eae1;border-radius:6px;flex:1;overflow:hidden}
+.progress-track span{display:block;height:100%;background:#60876c}
+.group{padding:16px 0 10px;border-top:1px solid var(--line)}
+.group:last-child{padding-bottom:0}
+.group h3{font-size:1rem;font-weight:700;letter-spacing:-.025em;margin-bottom:7px}
+.group h3 span{color:var(--muted);font-weight:460}
+.grocery-line{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px;gap:6px;align-items:center;padding:3px 0}
+.shopping-remove:hover{color:var(--warn);background:var(--warn-bg)}
+.shopping-flag{justify-self:end}
+#shopping-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}
+#shopping-body .shop-progress,#shopping-body .empty,#shopping-body .state-note{grid-column:1/-1}
+.grocery[aria-checked=mixed] .box{background:#e7efe4;color:var(--accent);font-weight:700}
+.buffet-items{list-style:none;padding:0;margin:6px 0 14px}
+.buffet-items li{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #e0e8de}
+.buffet-hint{color:var(--muted);font-size:.9rem;line-height:1.45;margin:12px 0 15px}
+.buffet-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#edf3e9}
+.buffet-action .icon{width:16px;height:16px}
+.grocery{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:7px 0;min-height:36px;font-size:.98rem}
+.box{width:17px;height:17px;flex:none;border:1.5px solid #849d8b;border-radius:5px;display:grid;place-items:center}
+.box .icon{width:13px;height:13px;stroke-width:2.5}
+.grocery[aria-checked=true] .box{background:var(--accent);border-color:var(--accent);color:white}
+.grocery[aria-checked=true] .item-name,.grocery[aria-checked=true] .amount{color:#718078;text-decoration:line-through}
+.item-name{overflow-wrap:anywhere}
+.amount{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:normal;text-align:right}
+.empty,.state-note{font-size:.94rem;color:var(--muted);line-height:1.5}
+.state-note button{display:block;margin-top:8px}
+dialog{box-sizing:border-box;position:fixed;inset:auto;margin:0;padding:21px;border:1px solid #c7d7ca;color:var(--ink);background:#fffefa;border-radius:17px;width:min(454px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:var(--shadow),0 2px 6px #143b3014}
+dialog::backdrop{background:#173e3520}
+.edit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.edit-head h2{font-size:1.45rem;letter-spacing:-.045em;line-height:1.2;overflow-wrap:anywhere}
+.eyeline{font-size:.8125rem;color:var(--muted);margin-bottom:5px}
+.small-button,.icon-button{border:1px solid var(--line);background:transparent;color:var(--ink)}
+.icon-button{display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
+.icon-button .icon{width:17px;height:17px}
+.icon-button:hover,.small-button:hover{background:#edf3e9}
+.icon-button.flag-on{color:var(--warn);background:var(--warn-bg);border-color:#e6bca9}
+.icon-button.delete{color:var(--warn)}
+.plain{border:0;background:transparent;color:var(--muted)}
+.name-input{margin:5px 0 13px;width:100%}
+input{width:100%;min-width:0;background:#fffefa;border:1px solid #b9cbbd;padding:8px 9px;font-size:1rem}
+input::placeholder{color:#6c7d72}
+.subhead{font-size:.94rem;font-weight:650;margin-bottom:8px}
+.line-item,.new-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(63px,.49fr) 34px 32px;align-items:center;gap:5px;margin-bottom:6px}
+.line-item .remove{width:30px}
+.new-item{grid-template-columns:minmax(0,1fr) minmax(70px,.48fr) 36px;margin-top:12px}
+.primary,.new-item button{border:1px solid var(--accent);background:var(--accent);color:white}
+.primary:hover,.new-item button:hover{background:#104b40}
+.form-label{display:block;color:var(--muted);font-size:.875rem}
+.foot-actions{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);margin-top:16px;gap:8px}
+.primary,.small-button{padding:8px 13px;font-size:.9rem;font-weight:600;min-height:36px}
+.remove-dish{font-size:.875rem;display:flex;align-items:center;gap:5px;padding:6px 0;color:var(--muted);background:none;border:0}
+.remove-dish .icon{width:15px}
+.dialog-error{color:var(--warn);font-size:.9rem;line-height:1.35;margin-top:10px}
+#toast{position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 16px;box-shadow:var(--shadow);border-radius:10px;font-size:.9rem;max-width:90vw}
+#toast:empty{display:none}
+@media(min-width:861px){.day-short{display:none}}
+@media(max-width:1150px){.day-long{display:none}.day-short{display:inline}.cell{padding:4px}:root{--cols:38px repeat(5,minmax(0,1fr))}}
+@media(max-width:860px){.workspace{display:block}#brunch{margin-top:24px}.mast-inner{height:65px}.day-long{display:none}.day-short{display:inline}.meal-row{min-height:128px}.dish{font-size:.95rem}}
+@media(max-width:680px){#shopping-body{grid-template-columns:minmax(0,1fr)}.shopping-page h1{font-size:clamp(2.5rem,10vw,3.8rem)}}
+@media(max-width:620px){.mast-inner,.workspace{padding-inline:14px}.mast-inner{height:60px}.wordmark{gap:7px;font-size:1.32rem}.monogram{width:26px;height:26px;font-size:26px}.workspace{padding-block:27px}.mast nav a{padding:6px 9px;font-size:.8125rem}h1{font-size:3.1rem}.meta{font-size:.875rem;gap:9px;margin:12px 0 20px}.meta .icon{width:15px}.days{font-size:.94rem}.meal-label span{font-size:.78rem}.cell{padding:2px}.dish{font-size:.78rem;padding:8px 3px;letter-spacing:-.025em;border-radius:7px;hyphens:auto}.meal-row{min-height:110px;border-radius:10px}.meal-label{border-radius:9px 0 0 9px}:root{--cols:26px repeat(5,minmax(0,1fr))}.issue-strip{gap:5px;padding:9px 11px}.shopping{padding:21px}.edit-head{margin-bottom:12px}dialog{padding:17px}.shop-head h2{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.top-actions,.plan-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plan-tools{justify-content:center;padding:0 16px 24px}
+#profile-button{border-left-width:5px}
+.authored{background:var(--author-tint);border-left:3px solid var(--author-color);border-radius:8px;padding-inline:7px}
+.byline,.vote-note{display:block;font-size:.8rem;font-weight:450;line-height:1.4;margin:2px 0;color:var(--muted)}
+.vote-note{color:var(--warn)}
+#welcome,#group-access{inset:0;margin:auto;height:fit-content}
+#welcome form,#group-access form{display:grid;gap:14px}
+.form-intro{font-size:.94rem;line-height:1.45;color:var(--muted)}
+#welcome input,#group-access input{margin-top:5px}
+@media(max-width:650px){.mast-inner{height:auto;min-height:64px;flex-wrap:wrap;padding-block:10px;gap:8px}.top-actions{gap:6px}.top-actions .small-button{padding:6px 9px}}
+</style>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <a class="wordmark" href="#plan" aria-label="Silverster Urlaub – zum Essensplan"><span class="monogram" aria-hidden="true">S</span>Silverster Urlaub</a>
+    <div class="top-actions"><nav aria-label="Ansicht"><a href="#plan" data-nav="plan">Essensplan</a><a href="#einkauf" data-nav="einkauf">Einkaufsliste</a></nav>
+    <button class="small-button" id="profile-button" type="button">Name eingeben</button></div>
+  </div></header>
+  <main class="workspace">
+    <section class="planner" id="plan" aria-labelledby="plan-title">
+      <h1 id="plan-title">Essensplan<span class="title-dot">.</span></h1>
+      <p class="meta"><span><i data-icon="calendar"></i>Dienstag bis Samstag</span><span class="meta-divider"></span><span><i data-icon="people"></i>12 Personen</span></p>
+      <section id="discussion" aria-label="Besprechungsbedarf"></section>
+      <div id="grid" aria-label="Mahlzeiten von Dienstag bis Samstag"></div>
+    </section>
+    <aside id="brunch" aria-label="Frühstück und Snacks für die Reise">
+      <section class="shopping" aria-labelledby="buffet-title">
+      <div class="shop-head"><span class="bag" aria-hidden="true"><i data-icon="coffee"></i></span><h2 id="buffet-title">Frühstücksbuffet</h2></div>
+      <div id="brunch-body"></div>
+      </section>
+      <section class="shopping" aria-labelledby="snacks-title">
+        <div class="shop-head"><span class="bag" aria-hidden="true"><i data-icon="cookie"></i></span><h2 id="snacks-title">Snacks</h2></div>
+        <div id="snacks-body"></div>
+      </section>
+    </aside>
+    <section id="einkauf" class="shopping-page" aria-labelledby="shop-title" hidden>
+      <h1 id="shop-title">Einkaufsliste<span class="title-dot">.</span></h1>
+      <p class="meta"><span><i data-icon="calendar"></i>Dienstag bis Samstag</span><span class="meta-divider"></span><span><i data-icon="people"></i>12 Personen</span></p>
+      <div id="shopping-body" class="shopping"></div>
+    </section>
+  </main>
+  <p style="text-align:center;padding:0 14px 12px;color:#536d62" id="storage-mode">Auf diesem Gerät gespeichert</p><footer class="plan-tools" aria-label="Synchronisierung">
+    <button type="button" class="small-button" id="connect-group">Synchronisieren</button>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="welcome" aria-labelledby="welcome-title">
+    <form id="welcome-form">
+      <h2 id="welcome-title">Wie heißt du?</h2>
+      <p class="form-intro">Deine Farbe kennzeichnet deine Zutaten. Bei einem Einwand sehen die anderen deinen Namen.</p>
+      <label class="form-label">Dein Name<input id="person-name" maxlength="32" autocomplete="given-name" required></label>
+      <p class="dialog-error" role="alert" id="welcome-error"></p>
+      <button class="primary" type="submit">Zum Essensplan</button>
+    </form>
+  </dialog>
+  <dialog id="group-access" aria-labelledby="access-title"><form id="access-form">
+    <h2 id="access-title">Gruppenzugang</h2>
+    <label class="form-label">Adresse eures Cloudflare Workers<input id="group-server" type="url" required placeholder="https://essensplan.beispiel.workers.dev"></label>
+    <label class="form-label">Gruppenwort<input id="group-word" type="password" required autocomplete="off"></label>
+    <p class="dialog-error" role="alert" id="access-error"></p>
+    <button class="primary" type="submit">Verbinden</button>
+    <details><summary>Gruppenspeicher einrichten</summary><p>Erstelle bei Cloudflare unter Workers &amp; Pages einen Worker. Lade hier den Worker-Code herunter und ersetze damit den Beispielcode im Worker-Editor. Erstelle eine D1-Datenbank und verbinde sie unter Bindings mit dem Namen <b>DB</b>. Lege unter Settings → Variables and Secrets das Secret <b>GRUPPENWORT</b> mit mindestens 16 Zeichen an. Veröffentliche den Worker und trage oben seine workers.dev-Adresse ein.</p>
+    <button type="button" class="small-button" id="worker-download">Worker-Code herunterladen</button></details>
+    <button type="button" class="small-button" id="close-access">Schließen</button>
+  </form></dialog>
+  <dialog id="editor" aria-label="Gericht bearbeiten"></dialog>
+  <noscript>Bitte aktiviere JavaScript, um den gemeinsamen Essensplan zu öffnen.</noscript>
+  <script type="module">const DAYS = ['Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const MEALS = ['Frühstück', 'Mittagessen', 'Abendessen'];
+const slotKey = (meal, day) => meal + '-' + day;
+const TRIP_LISTS = {buffet:'Frühstücksbuffet', snacks:'Snacks'};
+const isTripList = slot => Object.hasOwn(TRIP_LISTS,slot);
+const PERSON_COLORS = ['#357764','#a44f6f','#525ca4','#9b6325','#357496','#84528d','#667332','#a65139','#4165bb','#9a5060','#367c85','#79623d'];
+const personKey = name => name.trim().replace(/\s+/gu,' ').normalize('NFC').toLocaleLowerCase('de-DE');
+function registerPerson(plan,name,preferredColor) {
+  const display=requireText(name,32).replace(/\s+/gu,' ');
+  const id=personKey(display);
+  const people=plan.people ||= [];
+  const found=people.find(p=>p.id===id);
+  if(found)return found;
+  if(people.length>=120)throw new PlanError('Die Teilnehmerliste ist voll.');
+  const taken=new Set(people.map(p=>p.color));
+  const next=PERSON_COLORS.find(c=>!taken.has(c));
+  const color=PERSON_COLORS.includes(preferredColor)&&!taken.has(preferredColor)?preferredColor:(next||PERSON_COLORS[people.length%PERSON_COLORS.length]);
+  const person={id,name:display,color};people.push(person);return person;
+}
+function objections(item) {
+  return item.objections || (item.flagged?['']:[]);
+}
+function setObjection(item,actor,value) {
+  const votes=new Set(objections(item));
+  if(value)votes.add(actor);
+  else votes.delete(actor);
+  item.objections=[...votes];item.flagged=votes.size>0;
+}
+
+function ingredient(id, name, amount) {
+  return {id, name, amount, flagged: false};
+}
+
+function initialPlan() {
+  return {
+    dishes: {
+      '0-0': {name: 'Beerenjoghurt', items: [ingredient('bj1','Joghurt','1,8 kg'), ingredient('bj2','Beeren','600 g')]},
+      '0-1': {name: 'Müsli', items: [ingredient('mu1','Joghurt','1,8 kg'), ingredient('mu2','Müsli','600 g')]},
+      '1-0': {name: 'Tomatenpasta', items: [ingredient('tp1','Nudeln','1,2 kg'), ingredient('tp2','Tomaten','2 kg')]},
+      '2-3': {name: 'Ofenkartoffeln', items: [ingredient('ok1','Kartoffeln','3 kg'), ingredient('ok2','Joghurt','600 g')]}
+    },
+    checked: {},
+    lists: {}
+  };
+}
+
+const units = new Map([
+  ['gramm',['g',1]], ['g',['g',1]], ['kg',['g',1000]], ['kilogramm',['g',1000]],
+  ['ml',['ml',1]], ['cl',['ml',10]], ['l',['ml',1000]], ['liter',['ml',1000]],
+  ['stk',['Stück',1]], ['stk.',['Stück',1]], ['stück',['Stück',1]], ['', ['Stück',1]],
+  ['el',['EL',1]], ['tl',['TL',1]]
+]);
+const normalized = text => text.trim().toLocaleLowerCase('de-DE').replace(/\s+/gu, ' ');
+const decimal = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 3});
+function parseAmount(text) {
+  const match = /^(\d+(?:[,.]\d+)?)\s*([^\d]*)$/u.exec(text.trim());
+  if (!match) return null;
+  const label = match[2].trim();
+  const [unit, factor] = units.get(normalized(label)) || [label, 1];
+  return {unit, value: Number(match[1].replace(',', '.')) * factor};
+}
+function formatAmount(value, unit) {
+  if (value >= 1000 && (unit === 'g' || unit === 'ml')) {
+    return decimal.format(value / 1000) + (unit === 'g' ? ' kg' : ' l');
+  }
+  return decimal.format(value) + ' ' + unit;
+}
+
+function shopping(dish) {
+  const groups = new Map();
+  for (const item of dish?.items || []) {
+    const amount = parseAmount(item.amount);
+    const key = JSON.stringify([normalized(item.name), amount ? normalized(amount.unit) : null]);
+    const group = groups.get(key) || {key, name:item.name, unit:amount?.unit, value:0, texts:[], members:[]};
+    group.members.push(item);
+    if (amount) group.value += amount.value;
+    else group.texts.push(item.amount);
+    groups.set(key, group);
+  }
+  return [...groups.values()].map(g => ({key:g.key, name:g.name, members:g.members, amount:g.unit === undefined ? g.texts.join(' + ') : formatAmount(g.value, g.unit)}));
+}
+
+function dishAt(plan, slot) {
+  return isTripList(slot) ? plan.lists[slot] : plan.dishes[slot];
+}
+function mealShopping(plan, slot) {
+  if(slot !== 'buffet')return shopping(dishAt(plan,slot));
+  const items = DAYS.flatMap((_,d)=>plan.dishes[slotKey(0,d)]?.items || []);
+  return shopping({items:items.concat(plan.lists.buffet?.items || [])});
+}
+function groupSignature(plan,slot,group) {
+  const members=new Set(group.members);
+  const sources=slot==='buffet' ? ['buffet',...DAYS.map((_,d)=>slotKey(0,d))] : [slot];
+  return JSON.stringify(sources.flatMap(key=>(dishAt(plan,key)?.items||[])
+    .filter(i=>members.has(i)).map(i=>[key,i.id,i.name,i.amount])));
+}
+function checkKey(slot, group) {
+  return JSON.stringify([slot, group.key, group.amount]);
+}
+// Adapt each old day once, before exposing the trip-wide lists to either client.
+function upgradePlan(plan) {
+  if (plan.lists) return plan;
+  const buffetItems = [];
+  const purchases = new Map();
+  DAYS.forEach((_,day)=>{
+    const slot = slotKey(0,day);
+    const extra = plan.brunch?.['b-'+day]?.items || [];
+    extra.forEach((item,index)=>buffetItems.push({...item,id:'previous-'+day+'-'+index}));
+    for (const group of shopping({items:[...(plan.dishes[slot]?.items || []),...extra]})) {
+      const key = checkKey(slot,group);
+      const statuses = purchases.get(group.key) || [];
+      statuses.push(Boolean(plan.checked[key]));
+      purchases.set(group.key,statuses);
+      delete plan.checked[key];
+    }
+  });
+  plan.lists = {};
+  if (buffetItems.length) plan.lists.buffet = {name:TRIP_LISTS.buffet,items:buffetItems};
+  delete plan.brunch;
+  for (const group of mealShopping(plan,'buffet')) {
+    const statuses = purchases.get(group.key);
+    if (statuses?.some(Boolean)) plan.checked[checkKey('buffet',group)] = statuses.every(Boolean) || 'mixed';
+  }
+  return plan;
+}
+function recipePart(dish) {
+  return dish ? JSON.stringify([dish.name, dish.items.map(i => [i.id, i.name, i.amount])]) : '';
+}
+
+class PlanError extends Error {
+  constructor(message, status = 400) { super(message); this.status = status; }
+}
+function requireText(value, maxLength) {
+  if (typeof value !== 'string' || !value.trim() || value.length > maxLength) throw new PlanError('Bitte prüfe die Eingaben.');
+  return value.trim();
+}
+function applyChange(plan, op) {
+  if(op?.type==='join'){registerPerson(plan,op.name);return plan;}
+  const actor=plan.people?.find(p=>p.id===op?.actor);
+  if(!actor)throw new PlanError('Bitte gib zuerst deinen Namen ein.',403);
+  if (!op || typeof op.slot !== 'string' || !(isTripList(op.slot)||/^[012]-[0-4]$/.test(op.slot))) throw new PlanError('Unbekannter Eintrag. Bitte lade den Plan neu.');
+  const tripList = isTripList(op.slot);
+  const mealSlot = op.slot.startsWith('0-') ? 'buffet' : op.slot;
+  const current = dishAt(plan,op.slot);
+  if (op.type === 'removeGroup') {
+    const group=mealShopping(plan,mealSlot).find(g=>checkKey(mealSlot,g)===op.key);
+    if (!group || op.slot!==mealSlot || groupSignature(plan,mealSlot,group)!==op.signature)
+      throw new PlanError('Die Position wurde inzwischen geändert. Bitte prüfe sie erneut.',409);
+    const members=new Set(group.members);
+    for(const entry of [...Object.values(plan.dishes),...Object.values(plan.lists)])
+      entry.items=entry.items.filter(item=>!members.has(item));
+    delete plan.checked[op.key];
+  } else if (op.type === 'flag' || op.type === 'resolveLegacy') {
+    const item = current?.items.find(i => i.id === op.id);
+    if (!item || typeof op.value !== 'boolean') throw new PlanError('Diese Zutat wurde inzwischen geändert.',409);
+    setObjection(item,op.type==='resolveLegacy'?'':actor.id,op.type==='resolveLegacy'?false:op.value);
+  } else if (op.type === 'check' || op.type === 'flagGroup') {
+    const group = mealShopping(plan,mealSlot).find(g => checkKey(mealSlot,g) === op.key);
+    if (op.slot!==mealSlot || typeof op.value !== 'boolean' || !group) throw new PlanError('Die Einkaufsposition hat sich geändert.',409);
+    if (op.type === 'flagGroup') {
+      for (const item of group.members) setObjection(item,actor.id,op.value);
+    } else if (op.value) plan.checked[op.key] = true;
+    else delete plan.checked[op.key];
+  } else if (op.type === 'save' || op.type === 'delete') {
+    if (op.before !== recipePart(current)) throw new PlanError('Das Gericht wurde inzwischen bearbeitet. Bitte öffne es erneut und prüfe die Änderungen.',409);
+    const oldKeys = mealShopping(plan,mealSlot).map(g => checkKey(mealSlot,g));
+    const collection = tripList ? plan.lists : plan.dishes;
+    if (op.type === 'delete') delete collection[op.slot];
+    else {
+      const name = requireText(op.name,80);
+      const limit = tripList ? 500 : 80;
+      if (!Array.isArray(op.items) || op.items.length > limit) throw new PlanError('Dieser Eintrag kann bis zu '+limit+' Zutaten enthalten.');
+      const ids = new Set();
+      const items = op.items.map(raw => {
+        const id = requireText(raw?.id,64);
+        if (!/^[\w-]+$/.test(id) || ids.has(id)) throw new PlanError('Ungültige Zutat.');
+        ids.add(id);
+        const old = current?.items.find(i => i.id === id);
+        const votes=old?objections(old):(raw.flagged?[actor.id]:[]);
+        return {id, name:requireText(raw.name,80), amount:requireText(raw.amount,48),
+          author:old?(old.author||null):actor.id, objections:[...votes], flagged:votes.length>0};
+      });
+      collection[op.slot] = {name:tripList ? TRIP_LISTS[op.slot] : name, items};
+    }
+    const remaining = new Set(mealShopping(plan,mealSlot).map(g => checkKey(mealSlot,g)));
+    for (const key of oldKeys) if (!remaining.has(key)) delete plan.checked[key];
+  } else throw new PlanError('Unbekannte Änderung.');
+  return plan;
+}
+
+function restoreSnapshot(snapshot,op) {
+  if(op.beforeVersion!==snapshot.version)throw new PlanError('Der Plan wurde inzwischen geändert. Prüfe ihn vor dem Laden erneut.',409);
+  if(!snapshot.plan.people?.some(p=>p.id===op.actor))throw new PlanError('Bitte gib deinen Namen ein.',403);
+  const source=op.backup?.plan;
+  if(op.backup?.format!=='silverster-plan-1'||!source?.dishes||!source.lists||!source.checked||!Array.isArray(source.people))throw new PlanError('Bitte wähle eine Plansicherung.');
+  const result={people:structuredClone(snapshot.plan.people),dishes:{},lists:{},checked:{}};
+  for(const p of source.people){
+    if(typeof p?.name!=='string'||p.id!==personKey(p.name))throw new PlanError('Ungültiger Name in der Sicherung.');
+    registerPerson(result,p.name,p.color);
+  }
+  const known=new Set(source.people.map(p=>p.id));
+  for(const collection of ['dishes','lists']){
+    for(const [key,d] of Object.entries(source[collection])){
+      if(collection==='lists'?!isTripList(key):!(/^[012]-[0-4]$/.test(key)))throw new PlanError('Ungültige Mahlzeit.');
+      applyChange(result,{type:'save',slot:key,before:'',name:d.name,items:d.items,actor:op.actor});
+      const restored=dishAt(result,key);
+      restored.items.forEach((item,index)=>{
+        const original=d.items[index],votes=objections(original);
+        if(!Array.isArray(votes)||votes.some(id=>id!==''&&!known.has(id))||(original.author&&!known.has(original.author)))throw new PlanError('Ungültige Personenangabe in der Sicherung.');
+        item.author=original.author||null;item.objections=[...new Set(votes)];item.flagged=item.objections.length>0;
+      });
+    }
+  }
+  const categories=['buffet','snacks',...Object.keys(result.dishes).filter(k=>!k.startsWith('0-'))];
+  for(const slot of categories)for(const g of mealShopping(result,slot)){
+    const key=checkKey(slot,g),value=source.checked[key];
+    if(value===true||value==='mixed')result.checked[key]=value;
+  }
+  return result;
+}
+
+
+const localKey='tischrunde-essensplan-v1';
+const connectionKey='silverster-gruppenspeicher-v1';
+let connection;
+try{connection=JSON.parse(localStorage.getItem(connectionKey));}catch{}
+function remoteRequest(config,options={}){
+  return fetch(config.server+'/plan',{...options,cache:'no-store',credentials:'omit',redirect:'error',
+    headers:{'Authorization':'Bearer '+config.word,...options.headers}});
+}
+async function planRequest(options){
+  if(connection)return remoteRequest(connection,options);
+  const task=()=>{
+    const raw=localStorage.getItem(localKey);
+    const data=raw ? JSON.parse(raw) : {version:0,plan:initialPlan()};
+    upgradePlan(data.plan);
+    if(options.method==='POST'){
+      try{const op=JSON.parse(options.body);data.plan=op.type==='restore'?restoreSnapshot(data,op):applyChange(data.plan,op);}
+      catch(error){return Response.json({error:error.message},{status:error.status||400});}
+      data.version++;
+      try{localStorage.setItem(localKey,JSON.stringify(data));}
+      catch{return Response.json({error:'Der Browser konnte den Plan nicht speichern.'},{status:503});}
+    }
+    return Response.json(data);
+  };
+  return navigator.locks?.request ? navigator.locks.request(localKey,task) : task();
+}
+addEventListener('storage',e=>{if(e.key===localKey)sync();});
+
+const $ = selector => document.querySelector(selector);
+function element(tag, cls, text) {
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  if(text!==undefined) node.textContent=text;
+  return node;
+}
+const paths = {
+  cookie:'M20 11a5 5 0 0 1-5-5 4 4 0 0 1-4-3 9 9 0 1 0 10 10 4 4 0 0 1-1-2ZM8 10h.02M11 16h.02M6.5 14h.02',
+  coffee:'M3 9h13v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V9Zm13 1h2a3 3 0 0 1 0 6h-2M6 3v3m4-3v3m4-3v3M2 22h17',
+  plus:'M12 5v14M5 12h14', close:'M6 6l12 12M18 6L6 18', check:'m5 12 4 4 10-10',
+  calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18',
+  people:'M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7-5a3 3 0 0 1 0 6m2 4a4 4 0 0 1 2 4v1',
+  bag:'M5 8h14l1.2 12H3.8L5 8Zm3 1V7a4 4 0 0 1 8 0v2',
+  down:'M17 3v12h3a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-3Zm-3 0H6a2 2 0 0 0-2 1.6l-1.6 8A2 2 0 0 0 4.4 15H9l-1 4c-.5 2.5 2.7 3.2 3.7 1.1L16.9 13V4.5L14 3Z',
+  trash:'M3 6h18M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6',
+  edit:'m4 16 11-11 4 4L8 20l-5 1 1-5Zm9-9 4 4',
+};
+function icon(name) {
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','icon');svg.setAttribute('aria-hidden','true');
+  path.setAttribute('d',paths[name]);svg.append(path);return svg;
+}
+document.querySelectorAll('[data-icon]').forEach(node=>node.replaceChildren(icon(node.dataset.icon)));
+function button(cls,label,action,symbol) {
+  const b=element('button',cls);b.type='button';b.setAttribute('aria-label',label);b.title=label;
+  if(symbol) b.append(icon(symbol));else b.textContent=label;
+  b.addEventListener('click',action);return b;
+}
+function field(label,value,max,placeholder) {
+  const input=element('input');input.type='text';input.value=value;input.maxLength=max;input.placeholder=placeholder||label;
+  input.setAttribute('aria-label',label);input.autocomplete='off';return input;
+}
+let state=null,revision=-1,session=null,anchor=null,syncRunning=false,toastTimer,networkFailed=false;
+const profileKey='silverster-urlaub-person-v1';
+let actorId='';
+try{actorId=localStorage.getItem(profileKey)||'';}catch{}
+function who(id){return state?.people?.find(p=>p.id===id);}
+function showProfile(){
+  if(!state||$('#welcome').open)return;
+  $('#person-name').value=who(actorId)?.name||'';$('#welcome-error').textContent='';
+  $('#welcome').showModal();$('#person-name').focus();
+}
+function updateProfile(){
+  const person=who(actorId),b=$('#profile-button');
+  b.textContent=person?person.name:'Name eingeben';
+  if(person)b.style.borderColor=person.color;
+}
+function authors(items){
+  return [...new Set(items.map(i=>i.author).filter(Boolean))].map(who).filter(Boolean);
+}
+function tint(row,people){
+  if(!people.length)return;
+  row.classList.add('authored');
+  row.style.setProperty('--author-color',people[0].color);
+  row.style.setProperty('--author-tint','linear-gradient(100deg,'+people.map(p=>p.color+'18').concat(people.at(-1).color+'0a').join(',')+')');
+}
+function byline(people){
+  return element('small','byline','Von '+people.map(p=>p.name).join(', '));
+}
+function objectionLabel(item){
+  const voters=objections(item),names=voters.map(id=>who(id)?.name).filter(Boolean);
+  if(voters.includes(''))names.push('unbekannt');
+  return names.length?'Einwand von '+names.join(', '):'';
+}
+const editor=$('#editor');
+function toast(message){$('#toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',4200);}
+function adopt(snapshot){
+  if(snapshot.version<revision)return;
+  state=snapshot.plan;revision=snapshot.version;updateProfile();render();
+}
+async function sync() {
+  if(syncRunning||document.hidden)return;
+  syncRunning=true;
+  try{
+    const response=await planRequest({cache:'no-store'});
+    if(response.status===401){if(!$('#group-access').open)openConnection();return;}
+    if(!response.ok)throw Error();
+    const next=await response.json();
+    if(next.version>revision)adopt(next);
+    if(connection)$('#storage-mode').textContent='Gemeinsamer Gruppenplan · verbunden';
+    if(!who(actorId))showProfile();
+    if(networkFailed&&state)toast('Verbindung wiederhergestellt.');
+    networkFailed=false;
+  }catch{
+    if(!state) {
+      for(const selector of ['#grid','#shopping-body']){
+        const note=element('div','state-note','Der Essensplan konnte nicht geladen werden.');
+        note.append(button('small-button','Erneut versuchen',sync));$(selector).replaceChildren(note);
+      }
+    }else if(!networkFailed)toast('Verbindung unterbrochen. Der Plan wird erneut geladen.');
+    if(connection)$('#storage-mode').textContent='Gruppenspeicher nicht erreichbar';
+    networkFailed=true;
+  }finally{syncRunning=false;}
+}
+async function mutate(op) {
+  let response;
+  try{response=await planRequest({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...op,actor:actorId})});}
+  catch{throw Error('Keine Verbindung. Bitte versuche es erneut.');}
+  const next=await response.json().catch(()=>({error:'Speichern fehlgeschlagen.'}));
+  if(!response.ok){if(response.status===409)await sync();throw Error(next.error||'Speichern fehlgeschlagen.');}
+  adopt(next);
+}
+function parts(key){
+  if(isTripList(key))return {meal:TRIP_LISTS[key],day:null};
+  const [m,d]=key.split('-');return {meal:MEALS[Number(m)],day:DAYS[Number(d)]};
+}
+function renderTripList(key,body,items){
+  const buffet=key==='buffet';
+  body.replaceChildren();
+  if(items.length){
+    const list=element('ul','buffet-items');
+    for(const i of items){
+      const line=element('li');
+      const people=authors(i.members),title=element('span','item-name',i.name);
+      if(people.length)title.append(byline(people));
+      tint(line,people);line.append(title,element('span','amount',i.amount));
+      list.append(line);
+    }
+    body.append(list);
+  }else{
+    body.append(element('p','buffet-hint',buffet?'Platz für Brötchen, Aufstriche und weiteres.':'Was wollt ihr zwischendurch snacken?'));
+  }
+  const hasExtras=Boolean(dishAt(state,key)?.items.length);
+  const label=buffet?(hasExtras?'Buffetposten bearbeiten':'Buffet ergänzen'):(hasExtras?'Snacks bearbeiten':'Snacks hinzufügen');
+  const edit=button('small-button buffet-action',label,()=>openEditor(key,edit));
+  edit.prepend(icon(hasExtras?'edit':'plus'));edit.dataset.focusId=key;edit.setAttribute('aria-haspopup','dialog');body.append(edit);
+}
+function render(){
+  const grid=$('#grid');
+  const days=element('div','days');days.append(element('span'));
+  for(const day of DAYS){
+    const d=element('span');d.append(element('span','day-long',day),element('span','day-short',day.slice(0,2)));d.title=day;days.append(d);
+  }
+  const previous=document.activeElement,focusId=previous?.dataset.focusId;
+  grid.replaceChildren(days);
+  MEALS.forEach((meal,m)=>{
+    const row=element('div','meal-row'),label=element('div','meal-label');label.append(element('span','',meal));row.append(label);
+    DAYS.forEach((day,d)=>{
+      const key=slotKey(m,d),dish=state.dishes[key],cell=element('div','cell');
+      const description=(dish?dish.name:'Gericht hinzufügen')+', '+meal+' am '+day;
+      const b=button(dish?'dish':'add-slot',description,()=>openEditor(key,b),dish?null:'plus');
+      if(dish)b.textContent=dish.name;
+      b.dataset.slot=key;b.dataset.focusId='slot-'+key;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded',String(session?.key===key));
+      cell.append(b);row.append(cell);
+    });grid.append(row);
+  });
+  const groups=[];
+  for(const key of Object.keys(TRIP_LISTS)){
+    const items=mealShopping(state,key);
+    renderTripList(key,$(key==='buffet'?'#brunch-body':'#snacks-body'),items);
+    groups.push({key,items});
+  }
+  const issues=[];
+  MEALS.forEach((_,m)=>DAYS.forEach((__,d)=>{
+    if(m===0)return;
+    const key=slotKey(m,d),items=mealShopping(state,key);
+    if(items.length)groups.push({key,items});
+  }));
+  for(const [key,dish] of [...Object.entries(state.dishes),...Object.entries(state.lists)]){
+    for(const i of dish.items)if(i.flagged)issues.push({key,dish,i});
+  }
+  const disc=$('#discussion');disc.replaceChildren();disc.hidden=!issues.length;
+  if(issues.length){
+    const strip=element('div','issue-strip'),label=element('strong');label.append(icon('down'),document.createTextNode('Besprechungsbedarf'));strip.append(label);
+    for(const {key,dish,i} of issues){
+      const {meal,day}=parts(key),b=button('','Einwand zu '+i.name,()=>openEditor(key,b,i.id));
+      b.dataset.focusId='issue-'+key+'-'+i.id;
+      b.replaceChildren(element('b','',i.name),element('span','',objectionLabel(i)),element('small','',day?dish.name+' · '+day.slice(0,2)+', '+meal:meal));strip.append(b);
+    }disc.append(strip);
+  }
+  const list=$('#shopping-body');list.replaceChildren();
+  const keys=groups.flatMap(({key,items})=>items.map(g=>checkKey(key,g)));
+  if(keys.length){
+    const done=keys.filter(k=>state.checked[k]===true).length;
+    const progress=element('div','shop-progress'),track=element('div','progress-track'),bar=element('span');
+    bar.style.width=(100*done/keys.length)+'%';track.append(bar);progress.append(element('span','',done+' von '+keys.length+' abgehakt'),track);list.append(progress);
+  }
+  for(const {key,items} of groups){
+    const {day,meal}=parts(key),section=element('section','group'),h=element('h3','',meal);
+    if(day)h.append(element('span','',' · '+day));
+    section.append(h);
+    if(!items.length)section.append(element('p','empty',key==='snacks'?'Noch keine Snacks eingeplant.':'Noch keine Zutaten eingeplant.'));
+    for(const group of items){
+      const ck=checkKey(key,group),done=state.checked[ck]===true,mixed=state.checked[ck]==='mixed';
+      const b=button('grocery',group.name+', '+group.amount,async()=>{
+        b.disabled=true;try{await mutate({type:'check',slot:key,key:ck,value:!done});}catch(error){toast(error.message);b.disabled=false;}
+      });b.dataset.focusId='check-'+ck;b.setAttribute('role','checkbox');b.setAttribute('aria-checked',mixed?'mixed':String(done));
+      const box=element('span','box');if(done)box.append(icon('check'));else if(mixed){box.textContent='−';b.title='Teilweise eingekauft · '+group.name;}
+      const people=authors(group.members),title=element('span','item-name',group.name);
+      if(people.length)title.append(byline(people));
+      const votes=[...new Set(group.members.flatMap(objections))];
+      if(votes.length)title.append(element('small','vote-note',objectionLabel({objections:votes})));
+      b.replaceChildren(box,title,element('span','amount',group.amount));
+      const flagged=votes.includes(actorId);
+      const flag=button('icon-button shopping-flag','Besprechungsbedarf',async()=>{
+        flag.disabled=true;
+        try{
+          await mutate({type:'flagGroup',slot:key,key:ck,value:!flagged});
+          toast(flagged?'Markierung aufgehoben.':group.name+' ist zur Besprechung markiert.');
+        }catch(error){flag.disabled=false;toast(error.message);}
+      },'down');
+      paintFlag(flag,{name:group.name+' · '+meal+(day?' am '+day:''),flagged});
+      flag.dataset.focusId='flag-'+ck;
+      const signature=groupSignature(state,key,group);
+      const remove=button('icon-button shopping-remove',group.name+' löschen',async()=>{
+        const sources=key==='buffet' ? ['buffet',...DAYS.map((_,d)=>slotKey(0,d))] : [key];
+        const from=sources.filter(k=>dishAt(state,k)?.items.some(i=>group.members.includes(i)))
+          .map(k=>isTripList(k)?TRIP_LISTS[k]:dishAt(state,k).name+' ('+parts(k).day+')');
+        if(!confirm(group.name+' ('+group.amount+') aus '+from.join(', ')+' und der Einkaufsliste löschen?'))return;
+        remove.disabled=true;
+        try{await mutate({type:'removeGroup',slot:key,key:ck,signature});toast(group.name+' gelöscht.');}
+        catch(error){remove.disabled=false;toast(error.message);}
+      },'trash');
+      const line=element('div','grocery-line');tint(line,people);line.append(b,flag,remove);section.append(line);
+    }list.append(section);
+  }
+  if(session)anchor=findFocus(session.triggerId)||anchor;
+  if(focusId&&!editor.open){const node=[...document.querySelectorAll('[data-focus-id]')].find(el=>el.dataset.focusId===focusId);node?.focus({preventScroll:true});}
+}
+function findFocus(id){return [...document.querySelectorAll('[data-focus-id]')].find(el=>el.dataset.focusId===id);}
+function setView(view=location.hash==='#einkauf'?'einkauf':'plan'){
+  const shoppingOpen=view==='einkauf';
+  $('#plan').hidden=shoppingOpen;
+  $('#brunch').hidden=shoppingOpen;
+  $('#einkauf').hidden=!shoppingOpen;
+  document.title='Silverster Urlaub · '+(shoppingOpen?'Einkaufsliste':'Essensplan');
+  document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===view);if(a.dataset.nav===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.mast a').forEach(link=>link.addEventListener('click',event=>{
+  if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const view=link.hash==='#einkauf'?'einkauf':'plan';
+  setView(view);
+  if(location.hash!==link.hash){
+    try{history.pushState(null,'',link.hash);}catch{/* Embedded previews can disallow changes to the URL. */}
+  }
+}));
+addEventListener('hashchange',()=>setView());addEventListener('popstate',()=>setView());setView();
+let busy=false;
+function positionEditor(){
+  if(!editor.open||!anchor)return;
+  const narrow=innerWidth<620,r=anchor.getBoundingClientRect(),width=editor.offsetWidth,height=editor.offsetHeight;
+  let left=r.right+12;
+  if(left+width>innerWidth-12)left=r.left-width-12;
+  editor.style.left=(narrow?(innerWidth-width)/2:Math.min(Math.max(12,left),innerWidth-width-12))+'px';
+  editor.style.top=(narrow?Math.max(12,(innerHeight-height)/2):Math.min(Math.max(12,r.top+(r.height-height)/2),Math.max(12,innerHeight-height-12)))+'px';
+}
+function openEditor(key,target,focusItem){
+  const dish=dishAt(state,key),tripList=isTripList(key);anchor=target;
+  session={key,triggerId:target.dataset.focusId,before:recipePart(dish),name:dish?.name||(tripList?TRIP_LISTS[key]:''),items:structuredClone(dish?.items||[]),newName:'',newAmount:'',editingName:!dish&&!tripList,error:'',wasExisting:!!dish,confirm:null};
+  target.setAttribute('aria-expanded','true');drawEditor();editor.showModal();positionEditor();
+  const input=focusItem?[...editor.querySelectorAll('[data-ing]')].find(n=>n.dataset.ing===focusItem):null;
+  (input||(!dish?editor.querySelector(tripList?'.new-item input':'.name-input'):editor.querySelector('.close-editor')))?.focus({preventScroll:true});
+}
+function endEditor(){
+  const previous=session;session=null;if(editor.open)editor.close();
+  const target=previous&&(findFocus(previous.triggerId)||findFocus(previous.key)||document.querySelector('[data-slot="'+previous.key+'"]'));
+  target?.setAttribute('aria-expanded','false');target?.focus({preventScroll:true});
+}
+function dirty(){
+  if(!session)return false;
+  if(isTripList(session.key)&&!session.wasExisting)return !!(session.items.length||session.newName.trim()||session.newAmount.trim());
+  return session.before!==(session.wasExisting||session.name.trim()||session.items.length?recipePart(session):'')||!!(session.newName.trim()||session.newAmount.trim());
+}
+function requestClose(){
+  if(busy)return;
+  if(dirty()){session.confirm='discard';drawEditor();}else endEditor();
+}
+editor.addEventListener('cancel',e=>{e.preventDefault();requestClose();});
+editor.addEventListener('click',e=>{
+  if(e.target!==editor)return;const r=editor.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)requestClose();
+});
+addEventListener('resize',positionEditor);
+function errorText(msg){session.error=msg;const node=editor.querySelector('.dialog-error');if(node)node.textContent=msg;positionEditor();}
+function appendNew(){
+  if(!session.newName.trim()||!session.newAmount.trim()){errorText('Bitte gib eine Zutat und eine Menge ein.');return false;}
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  session.items.push({id,name:session.newName.trim(),amount:session.newAmount.trim(),author:actorId,objections:[],flagged:false});
+  session.newName='';session.newAmount='';session.error='';return true;
+}
+async function saveDish(){
+  if(busy)return;
+  if(!session.name.trim()){session.editingName=true;drawEditor();errorText('Wie heißt das Gericht?');editor.querySelector('.name-input')?.focus();return;}
+  if((session.newName.trim()||session.newAmount.trim())&&!appendNew())return;
+  if(session.items.some(i=>!i.name.trim()||!i.amount.trim())){errorText('Bitte ergänze bei jeder Zutat den Namen und die Menge.');return;}
+  await saveAndClose({type:'save',slot:session.key,before:session.before,name:session.name,items:session.items},isTripList(session.key)?TRIP_LISTS[session.key]+' gespeichert.':'Gericht gespeichert.');
+}
+async function saveAndClose(op,msg){
+  busy=true;editor.inert=true;
+  try{await mutate(op);endEditor();toast(msg);}
+  catch(e){session.confirm=null;drawEditor();errorText(e.message);}
+  finally{busy=false;editor.inert=false;}
+}
+async function flagItem(item,b){
+  if(busy)return;
+  const value=!objections(item).includes(actorId);
+  if(dishAt(state,session.key)?.items.some(i=>i.id===item.id)){
+    busy=true;editor.inert=true;
+    try{await mutate({type:'flag',slot:session.key,id:item.id,value});}
+    catch(e){errorText(e.message);return;}
+    finally{busy=false;editor.inert=false;}
+  }
+  const current=dishAt(state,session.key)?.items.find(i=>i.id===item.id);
+  if(current){item.objections=[...objections(current)];item.flagged=current.flagged;}
+  else setObjection(item,actorId,value);
+  drawEditor();
+}
+function paintFlag(b,item){
+  const label=(item.flagged?'Einwand zurücknehmen':'Besprechungsbedarf melden')+' – '+item.name;
+  b.classList.toggle('flag-on',item.flagged);b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(item.flagged));
+}
+function drawEditor(){
+  const s=session,{day,meal}=parts(s.key),tripList=isTripList(s.key);editor.replaceChildren();
+  const head=element('div','edit-head'),title=element('div');title.append(element('p','eyeline',tripList?'Für die ganze Reise':meal+' · '+day));
+  title.append(element('h2','',tripList?meal:s.wasExisting?(s.name.trim()||'Gericht bearbeiten'):'Gericht hinzufügen'));
+  const close=button('icon-button plain close-editor','Schließen',requestClose,'close');head.append(title,close);editor.append(head);
+  if(s.confirm){
+    const remove=s.confirm==='delete';
+    const removeQuestion=s.key==='buffet'?'Alle zusätzlichen Buffetposten entfernen?':s.key==='snacks'?'Alle Snacks entfernen?':'Gericht mit allen Zutaten entfernen?';
+    editor.append(element('p','subhead',remove?removeQuestion:'Ungespeicherte Änderungen verwerfen?'));
+    const footer=element('div','foot-actions');
+    footer.append(button('small-button','Zurück',()=>{s.confirm=null;drawEditor();}),button('primary',remove?'Entfernen':'Verwerfen',()=>remove?saveAndClose({type:'delete',slot:s.key,before:s.before},tripList?'Liste geleert.':'Gericht entfernt.'):endEditor()));editor.append(footer);positionEditor();return;
+  }
+  if(s.editingName){
+    const inp=field('Gerichtname',s.name,80,'z. B. Gemüse-Curry');inp.className='name-input';inp.oninput=()=>s.name=inp.value;
+    const label=element('label','form-label','Gerichtname');label.append(inp);editor.append(label);
+  }else if(!tripList){
+    const edit=button('icon-button plain','Gericht umbenennen',()=>{s.editingName=true;drawEditor();editor.querySelector('.name-input').focus();},'edit');
+    head.insertBefore(edit,close);edit.style.marginLeft='auto';
+  }
+  editor.append(element('p','subhead',s.key==='buffet'?'Zusätzlich zu den Frühstücksgerichten':s.key==='snacks'?'Snacks für 12 Personen':'Zutaten für 12 Personen'));
+  for(const item of s.items){
+    const row=element('div','line-item'),name=field('Zutat',item.name,80),amount=field('Menge für '+item.name,item.amount,48);
+    name.dataset.ing=item.id;name.oninput=()=>item.name=name.value;amount.oninput=()=>item.amount=amount.value;
+    const stored=dishAt(state,s.key)?.items.find(i=>i.id===item.id);
+    if(stored){item.objections=[...objections(stored)];item.flagged=stored.flagged;}
+    const flag=button('icon-button','Besprechungsbedarf',()=>flagItem(item,flag),'down');paintFlag(flag,{name:item.name,flagged:objections(item).includes(actorId)});
+    const remove=button('icon-button plain remove',item.name+' entfernen',()=>{s.items=s.items.filter(i=>i.id!==item.id);drawEditor();},'close');
+    row.append(name,amount,flag,remove);const people=authors([item]);tint(row,people);editor.append(row);
+    if(people.length)editor.append(byline(people));
+    if(objections(item).length)editor.append(element('small','vote-note',objectionLabel(item)));
+    if(objections(item).includes('')&&stored)editor.append(button('small-button','Alten anonymen Einwand klären',async()=>{
+      try{await mutate({type:'resolveLegacy',slot:s.key,id:item.id,value:false});drawEditor();}catch(e){errorText(e.message);}
+    }));
+  }
+  const add=element('div','new-item'),n=field('Neue Zutat',s.newName,80,s.key==='buffet'?'z. B. Brötchen':s.key==='snacks'?'z. B. Nüsse':'Neue Zutat'),a=field('Neue Menge',s.newAmount,48,'Menge');
+  n.oninput=()=>s.newName=n.value;a.oninput=()=>s.newAmount=a.value;
+  const addRow=()=>{if(appendNew()){drawEditor();editor.querySelector('.new-item input').focus();}};
+  for(const input of [n,a])input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addRow();}};
+  add.append(n,a,button('icon-button','Zutat ergänzen',addRow,'plus'));editor.append(add);
+  const err=element('p','dialog-error',s.error);err.setAttribute('role','alert');editor.append(err);
+  const footer=element('div','foot-actions');
+  if(s.wasExisting){
+    const del=button('remove-dish',tripList?'Liste leeren':'Gericht entfernen',()=>{s.confirm='delete';drawEditor();},'trash');del.append(document.createTextNode(tripList?'Liste leeren':'Entfernen'));footer.append(del);
+  }else footer.append(button('small-button','Abbrechen',requestClose));
+  footer.append(button('primary','Speichern',saveDish));editor.append(footer);positionEditor();
+}
+$('#grid').append(element('p','state-note','Essensplan wird geladen …'));
+$('#profile-button').addEventListener('click',showProfile);
+$('#welcome').addEventListener('cancel',e=>{if(!who(actorId))e.preventDefault();});
+$('#welcome-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('#person-name').value.trim(),submit=e.submitter;
+  if(submit)submit.disabled=true;
+  try{
+    await mutate({type:'join',name});
+    actorId=personKey(name);
+    try{localStorage.setItem(profileKey,actorId);}catch{toast('Dieser Browser merkt sich deinen Namen nur für diese Sitzung.');}
+    updateProfile();render();$('#welcome').close();
+  }catch(error){$('#welcome-error').textContent=error.message;}
+  finally{if(submit)submit.disabled=false;}
+});
+function openConnection(server){
+  $('#group-server').value=server||connection?.server||'';
+  $('#group-word').value='';
+  $('#access-error').textContent='';
+  if(!$('#group-access').open)$('#group-access').showModal();
+}
+$('#connect-group').addEventListener('click',async()=>{
+  if(!connection){openConnection();return;}
+  if(syncRunning){toast('Abgleich läuft bereits.');return;}
+  await sync();
+  if(!networkFailed&&!$('#group-access').open)toast('Gruppenplan ist aktuell.');
+});
+$('#close-access').addEventListener('click',()=>$('#group-access').close());
+$('#worker-download').addEventListener('click',()=>{
+  const url=URL.createObjectURL(new Blob([document.querySelector('#worker-source').textContent],{type:'text/javascript'}));
+  const link=document.createElement('a');link.href=url;link.download='worker.js';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+$('#access-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const submit=e.submitter;submit.disabled=true;
+  try{
+    const url=new URL($('#group-server').value.trim());
+    if(url.protocol!=='https:'||!url.hostname.endsWith('.workers.dev')||url.username||url.password||url.port)throw Error('Bitte gib die HTTPS-Adresse eures Workers ein.');
+    const config={server:url.origin,word:$('#group-word').value};
+    let res=await remoteRequest(config),data=await res.json();
+    if(!res.ok)throw Error(data.error);
+    if(data.empty){
+      if(!confirm('Der Gruppenspeicher ist leer. Den auf diesem Gerät gespeicherten Plan als gemeinsamen Startstand übernehmen?'))return;
+      const raw=localStorage.getItem(localKey),plan=raw?JSON.parse(raw).plan:initialPlan();
+      res=await remoteRequest(config,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'initialize',plan})});
+      data=await res.json();if(!res.ok)throw Error(data.error);
+    }
+    if(!data.plan||!Number.isInteger(data.version))throw Error('Ungültige Antwort vom Gruppenspeicher.');
+    localStorage.setItem(connectionKey,JSON.stringify(config));
+    location.replace(location.pathname+location.search+'#plan');location.reload();
+  }catch(error){$('#access-error').textContent=error.message||'Verbindung fehlgeschlagen.';}
+  finally{submit.disabled=false;}
+});
+async function start(){
+  if(connection)$('#storage-mode').textContent='Gemeinsamer Gruppenplan · wird abgeglichen';
+  await sync();
+}
+start();setInterval(()=>{if(!document.hidden)sync();},6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
+</script>
+<script type="text/plain" id="worker-source">
+const DAYS = ['Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const MEALS = ['Frühstück', 'Mittagessen', 'Abendessen'];
+const slotKey = (meal, day) => meal + '-' + day;
+const TRIP_LISTS = {buffet:'Frühstücksbuffet', snacks:'Snacks'};
+const isTripList = slot => Object.hasOwn(TRIP_LISTS,slot);
+const PERSON_COLORS = ['#357764','#a44f6f','#525ca4','#9b6325','#357496','#84528d','#667332','#a65139','#4165bb','#9a5060','#367c85','#79623d'];
+const personKey = name => name.trim().replace(/\s+/gu,' ').normalize('NFC').toLocaleLowerCase('de-DE');
+function registerPerson(plan,name,preferredColor) {
+  const display=requireText(name,32).replace(/\s+/gu,' ');
+  const id=personKey(display);
+  const people=plan.people ||= [];
+  const found=people.find(p=>p.id===id);
+  if(found)return found;
+  if(people.length>=120)throw new PlanError('Die Teilnehmerliste ist voll.');
+  const taken=new Set(people.map(p=>p.color));
+  const next=PERSON_COLORS.find(c=>!taken.has(c));
+  const color=PERSON_COLORS.includes(preferredColor)&&!taken.has(preferredColor)?preferredColor:(next||PERSON_COLORS[people.length%PERSON_COLORS.length]);
+  const person={id,name:display,color};people.push(person);return person;
+}
+function objections(item) {
+  return item.objections || (item.flagged?['']:[]);
+}
+function setObjection(item,actor,value) {
+  const votes=new Set(objections(item));
+  if(value)votes.add(actor);
+  else votes.delete(actor);
+  item.objections=[...votes];item.flagged=votes.size>0;
+}
+
+function ingredient(id, name, amount) {
+  return {id, name, amount, flagged: false};
+}
+
+function initialPlan() {
+  return {
+    dishes: {
+      '0-0': {name: 'Beerenjoghurt', items: [ingredient('bj1','Joghurt','1,8 kg'), ingredient('bj2','Beeren','600 g')]},
+      '0-1': {name: 'Müsli', items: [ingredient('mu1','Joghurt','1,8 kg'), ingredient('mu2','Müsli','600 g')]},
+      '1-0': {name: 'Tomatenpasta', items: [ingredient('tp1','Nudeln','1,2 kg'), ingredient('tp2','Tomaten','2 kg')]},
+      '2-3': {name: 'Ofenkartoffeln', items: [ingredient('ok1','Kartoffeln','3 kg'), ingredient('ok2','Joghurt','600 g')]}
+    },
+    checked: {},
+    lists: {}
+  };
+}
+
+const units = new Map([
+  ['gramm',['g',1]], ['g',['g',1]], ['kg',['g',1000]], ['kilogramm',['g',1000]],
+  ['ml',['ml',1]], ['cl',['ml',10]], ['l',['ml',1000]], ['liter',['ml',1000]],
+  ['stk',['Stück',1]], ['stk.',['Stück',1]], ['stück',['Stück',1]], ['', ['Stück',1]],
+  ['el',['EL',1]], ['tl',['TL',1]]
+]);
+const normalized = text => text.trim().toLocaleLowerCase('de-DE').replace(/\s+/gu, ' ');
+const decimal = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 3});
+function parseAmount(text) {
+  const match = /^(\d+(?:[,.]\d+)?)\s*([^\d]*)$/u.exec(text.trim());
+  if (!match) return null;
+  const label = match[2].trim();
+  const [unit, factor] = units.get(normalized(label)) || [label, 1];
+  return {unit, value: Number(match[1].replace(',', '.')) * factor};
+}
+function formatAmount(value, unit) {
+  if (value >= 1000 && (unit === 'g' || unit === 'ml')) {
+    return decimal.format(value / 1000) + (unit === 'g' ? ' kg' : ' l');
+  }
+  return decimal.format(value) + ' ' + unit;
+}
+
+function shopping(dish) {
+  const groups = new Map();
+  for (const item of dish?.items || []) {
+    const amount = parseAmount(item.amount);
+    const key = JSON.stringify([normalized(item.name), amount ? normalized(amount.unit) : null]);
+    const group = groups.get(key) || {key, name:item.name, unit:amount?.unit, value:0, texts:[], members:[]};
+    group.members.push(item);
+    if (amount) group.value += amount.value;
+    else group.texts.push(item.amount);
+    groups.set(key, group);
+  }
+  return [...groups.values()].map(g => ({key:g.key, name:g.name, members:g.members, amount:g.unit === undefined ? g.texts.join(' + ') : formatAmount(g.value, g.unit)}));
+}
+
+function dishAt(plan, slot) {
+  return isTripList(slot) ? plan.lists[slot] : plan.dishes[slot];
+}
+function mealShopping(plan, slot) {
+  if(slot !== 'buffet')return shopping(dishAt(plan,slot));
+  const items = DAYS.flatMap((_,d)=>plan.dishes[slotKey(0,d)]?.items || []);
+  return shopping({items:items.concat(plan.lists.buffet?.items || [])});
+}
+function groupSignature(plan,slot,group) {
+  const members=new Set(group.members);
+  const sources=slot==='buffet' ? ['buffet',...DAYS.map((_,d)=>slotKey(0,d))] : [slot];
+  return JSON.stringify(sources.flatMap(key=>(dishAt(plan,key)?.items||[])
+    .filter(i=>members.has(i)).map(i=>[key,i.id,i.name,i.amount])));
+}
+function checkKey(slot, group) {
+  return JSON.stringify([slot, group.key, group.amount]);
+}
+// Adapt each old day once, before exposing the trip-wide lists to either client.
+function upgradePlan(plan) {
+  if (plan.lists) return plan;
+  const buffetItems = [];
+  const purchases = new Map();
+  DAYS.forEach((_,day)=>{
+    const slot = slotKey(0,day);
+    const extra = plan.brunch?.['b-'+day]?.items || [];
+    extra.forEach((item,index)=>buffetItems.push({...item,id:'previous-'+day+'-'+index}));
+    for (const group of shopping({items:[...(plan.dishes[slot]?.items || []),...extra]})) {
+      const key = checkKey(slot,group);
+      const statuses = purchases.get(group.key) || [];
+      statuses.push(Boolean(plan.checked[key]));
+      purchases.set(group.key,statuses);
+      delete plan.checked[key];
+    }
+  });
+  plan.lists = {};
+  if (buffetItems.length) plan.lists.buffet = {name:TRIP_LISTS.buffet,items:buffetItems};
+  delete plan.brunch;
+  for (const group of mealShopping(plan,'buffet')) {
+    const statuses = purchases.get(group.key);
+    if (statuses?.some(Boolean)) plan.checked[checkKey('buffet',group)] = statuses.every(Boolean) || 'mixed';
+  }
+  return plan;
+}
+function recipePart(dish) {
+  return dish ? JSON.stringify([dish.name, dish.items.map(i => [i.id, i.name, i.amount])]) : '';
+}
+
+class PlanError extends Error {
+  constructor(message, status = 400) { super(message); this.status = status; }
+}
+function requireText(value, maxLength) {
+  if (typeof value !== 'string' || !value.trim() || value.length > maxLength) throw new PlanError('Bitte prüfe die Eingaben.');
+  return value.trim();
+}
+function applyChange(plan, op) {
+  if(op?.type==='join'){registerPerson(plan,op.name);return plan;}
+  const actor=plan.people?.find(p=>p.id===op?.actor);
+  if(!actor)throw new PlanError('Bitte gib zuerst deinen Namen ein.',403);
+  if (!op || typeof op.slot !== 'string' || !(isTripList(op.slot)||/^[012]-[0-4]$/.test(op.slot))) throw new PlanError('Unbekannter Eintrag. Bitte lade den Plan neu.');
+  const tripList = isTripList(op.slot);
+  const mealSlot = op.slot.startsWith('0-') ? 'buffet' : op.slot;
+  const current = dishAt(plan,op.slot);
+  if (op.type === 'removeGroup') {
+    const group=mealShopping(plan,mealSlot).find(g=>checkKey(mealSlot,g)===op.key);
+    if (!group || op.slot!==mealSlot || groupSignature(plan,mealSlot,group)!==op.signature)
+      throw new PlanError('Die Position wurde inzwischen geändert. Bitte prüfe sie erneut.',409);
+    const members=new Set(group.members);
+    for(const entry of [...Object.values(plan.dishes),...Object.values(plan.lists)])
+      entry.items=entry.items.filter(item=>!members.has(item));
+    delete plan.checked[op.key];
+  } else if (op.type === 'flag' || op.type === 'resolveLegacy') {
+    const item = current?.items.find(i => i.id === op.id);
+    if (!item || typeof op.value !== 'boolean') throw new PlanError('Diese Zutat wurde inzwischen geändert.',409);
+    setObjection(item,op.type==='resolveLegacy'?'':actor.id,op.type==='resolveLegacy'?false:op.value);
+  } else if (op.type === 'check' || op.type === 'flagGroup') {
+    const group = mealShopping(plan,mealSlot).find(g => checkKey(mealSlot,g) === op.key);
+    if (op.slot!==mealSlot || typeof op.value !== 'boolean' || !group) throw new PlanError('Die Einkaufsposition hat sich geändert.',409);
+    if (op.type === 'flagGroup') {
+      for (const item of group.members) setObjection(item,actor.id,op.value);
+    } else if (op.value) plan.checked[op.key] = true;
+    else delete plan.checked[op.key];
+  } else if (op.type === 'save' || op.type === 'delete') {
+    if (op.before !== recipePart(current)) throw new PlanError('Das Gericht wurde inzwischen bearbeitet. Bitte öffne es erneut und prüfe die Änderungen.',409);
+    const oldKeys = mealShopping(plan,mealSlot).map(g => checkKey(mealSlot,g));
+    const collection = tripList ? plan.lists : plan.dishes;
+    if (op.type === 'delete') delete collection[op.slot];
+    else {
+      const name = requireText(op.name,80);
+      const limit = tripList ? 500 : 80;
+      if (!Array.isArray(op.items) || op.items.length > limit) throw new PlanError('Dieser Eintrag kann bis zu '+limit+' Zutaten enthalten.');
+      const ids = new Set();
+      const items = op.items.map(raw => {
+        const id = requireText(raw?.id,64);
+        if (!/^[\w-]+$/.test(id) || ids.has(id)) throw new PlanError('Ungültige Zutat.');
+        ids.add(id);
+        const old = current?.items.find(i => i.id === id);
+        const votes=old?objections(old):(raw.flagged?[actor.id]:[]);
+        return {id, name:requireText(raw.name,80), amount:requireText(raw.amount,48),
+          author:old?(old.author||null):actor.id, objections:[...votes], flagged:votes.length>0};
+      });
+      collection[op.slot] = {name:tripList ? TRIP_LISTS[op.slot] : name, items};
+    }
+    const remaining = new Set(mealShopping(plan,mealSlot).map(g => checkKey(mealSlot,g)));
+    for (const key of oldKeys) if (!remaining.has(key)) delete plan.checked[key];
+  } else throw new PlanError('Unbekannte Änderung.');
+  return plan;
+}
+
+function restoreSnapshot(snapshot,op) {
+  if(op.beforeVersion!==snapshot.version)throw new PlanError('Der Plan wurde inzwischen geändert. Prüfe ihn vor dem Laden erneut.',409);
+  if(!snapshot.plan.people?.some(p=>p.id===op.actor))throw new PlanError('Bitte gib deinen Namen ein.',403);
+  const source=op.backup?.plan;
+  if(op.backup?.format!=='silverster-plan-1'||!source?.dishes||!source.lists||!source.checked||!Array.isArray(source.people))throw new PlanError('Bitte wähle eine Plansicherung.');
+  const result={people:structuredClone(snapshot.plan.people),dishes:{},lists:{},checked:{}};
+  for(const p of source.people){
+    if(typeof p?.name!=='string'||p.id!==personKey(p.name))throw new PlanError('Ungültiger Name in der Sicherung.');
+    registerPerson(result,p.name,p.color);
+  }
+  const known=new Set(source.people.map(p=>p.id));
+  for(const collection of ['dishes','lists']){
+    for(const [key,d] of Object.entries(source[collection])){
+      if(collection==='lists'?!isTripList(key):!(/^[012]-[0-4]$/.test(key)))throw new PlanError('Ungültige Mahlzeit.');
+      applyChange(result,{type:'save',slot:key,before:'',name:d.name,items:d.items,actor:op.actor});
+      const restored=dishAt(result,key);
+      restored.items.forEach((item,index)=>{
+        const original=d.items[index],votes=objections(original);
+        if(!Array.isArray(votes)||votes.some(id=>id!==''&&!known.has(id))||(original.author&&!known.has(original.author)))throw new PlanError('Ungültige Personenangabe in der Sicherung.');
+        item.author=original.author||null;item.objections=[...new Set(votes)];item.flagged=item.objections.length>0;
+      });
+    }
+  }
+  const categories=['buffet','snacks',...Object.keys(result.dishes).filter(k=>!k.startsWith('0-'))];
+  for(const slot of categories)for(const g of mealShopping(result,slot)){
+    const key=checkKey(slot,g),value=source.checked[key];
+    if(value===true||value==='mixed')result.checked[key]=value;
+  }
+  return result;
+}
+
+
+export default {
+  async fetch(req,env){
+    const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type','Cache-Control':'no-store'};
+    const reply=(value,status=200)=>Response.json(value,{status,headers});
+    if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
+    if(new URL(req.url).pathname!=='/plan')return reply({error:'Unbekannter Pfad.'},404);
+    if(!env.DB||!env.GRUPPENWORT||env.GRUPPENWORT.length<16)return reply({error:'DB und GRUPPENWORT (mind. 16 Zeichen) beim Worker einrichten.'},503);
+    if(req.headers.get('Authorization')!=='Bearer '+env.GRUPPENWORT)return reply({error:'Das Gruppenwort passt nicht.'},401);
+    try{
+      await env.DB.prepare('CREATE TABLE IF NOT EXISTS foodplan (id INTEGER PRIMARY KEY, version INTEGER NOT NULL, data TEXT NOT NULL)').run();
+      const read=()=>env.DB.prepare('SELECT version,data FROM foodplan WHERE id=1').first();
+      const row=await read();
+      if(req.method==='GET')return reply(row?{version:row.version,plan:JSON.parse(row.data)}:{empty:true});
+      if(req.method!=='POST')return reply({error:'Unbekannte Methode.'},405);
+      const body=await req.text();
+      if(body.length>1500000)return reply({error:'Der Plan ist zu groß.'},413);
+      const op=JSON.parse(body);
+      if(op.type==='initialize'){
+        if(!row){
+          const plan=upgradePlan(op.plan);
+          if(!plan.dishes||!plan.lists||!plan.checked)throw new PlanError('Ungültiger Startplan.');
+          await env.DB.prepare('INSERT OR IGNORE INTO foodplan VALUES (1,1,?)').bind(JSON.stringify(plan)).run();
+        }
+        const current=await read();
+        return reply({version:current.version,plan:JSON.parse(current.data)});
+      }
+      if(!row)throw new PlanError('Zuerst den gemeinsamen Plan starten.',409);
+      const data={version:row.version,plan:JSON.parse(row.data)};
+      const plan=op.type==='restore'?restoreSnapshot(data,op):applyChange(data.plan,op);
+      const changed=await env.DB.prepare('UPDATE foodplan SET version=version+1,data=? WHERE id=1 AND version=?').bind(JSON.stringify(plan),row.version).run();
+      if(!changed.meta.changes)throw new PlanError('Jemand hat gleichzeitig gespeichert. Bitte erneut versuchen.',409);
+      return reply({version:row.version+1,plan});
+    }catch(error){return reply({error:error instanceof PlanError?error.message:'Der Speicher konnte die Anfrage nicht verarbeiten.'},error instanceof PlanError?error.status:500);}
+  }
+};
+</script>
+</body>
+</html>
